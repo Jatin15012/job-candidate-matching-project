@@ -1,0 +1,67 @@
+job_id,family,skills,text
+job_01,data_science,"python, sql, statistics, machine learning, pandas","We are seeking a data science professional to join a collaborative team. This is a learning-project job description for a fictional organisation. The successful applicant will help deliver reliable work, communicate clearly, and solve practical problems that support the team's goals.
+
+In this role, you will plan tasks, examine relevant information, and share progress with colleagues. You will document your work so that another team member can understand the decisions you made. You will review results, notice errors, suggest improvements, and adjust your approach when new information becomes available.
+
+Useful skills for this role include python, sql, statistics, machine learning, pandas. Applicants should be able to describe how they have used relevant skills in a project, course, or previous role. The team values careful reasoning, clear writing, curiosity, and a willingness to learn unfamiliar tools.
+
+You will work with people from different backgrounds and areas of expertise. You should be comfortable asking questions, listening to feedback, and explaining technical ideas in plain language. The team aims to make decisions using relevant evidence and to treat colleagues and applicants respectfully.
+
+A suitable applicant may have learned these skills through formal education, independent study, work experience, or personal projects. We welcome different career paths. Applicants do not need to match every listed skill; they should explain their strongest relevant experience and where they would need further support or training.
+
+During the first months, the successful applicant will agree on achievable goals with their manager, complete an onboarding plan, and receive regular feedback. The role is fictional and the description is synthetic. It is included only to evaluate text representation and ranking methods in a classroom project."
+job_02,software,"python, java, testing, git, javascript","We are seeking a software professional to join a collaborative team. This is a learning-project job description for a fictional organisation. The successful applicant will help deliver reliable work, communicate clearly, and solve practical problems that support the team's goals.
+
+In this role, you will plan tasks, examine relevant information, and share progress with colleagues. You will document your work so that another team member can understand the decisions you made. You will review results, notice errors, suggest improvements, and adjust your approach when new information becomes available.
+
+Useful skills for this role include python, java, testing, git, javascript. Applicants should be able to describe how they have used relevant skills in a project, course, or previous role. The team values careful reasoning, clear writing, curiosity, and a willingness to learn unfamiliar tools.
+
+You will work with people from different backgrounds and areas of expertise. You should be comfortable asking questions, listening to feedback, and explaining technical ideas in plain language. The team aims to make decisions using relevant evidence and to treat colleagues and applicants respectfully.
+
+A suitable applicant may have learned these skills through formal education, independent study, work experience, or personal projects. We welcome different career paths. Applicants do not need to match every listed skill; they should explain their strongest relevant experience and where they would need further support or training.
+
+During the first months, the successful applicant will agree on achievable goals with their manager, complete an onboarding plan, and receive regular feedback. The role is fictional and the description is synthetic. It is included only to evaluate text representation and ranking methods in a classroom project."
+job_03,analytics,"sql, excel, statistics, tableau, reporting","We are seeking a analytics professional to join a collaborative team. This is a learning-project job description for a fictional organisation. The successful applicant will help deliver reliable work, communicate clearly, and solve practical problems that support the team's goals.
+
+In this role, you will plan tasks, examine relevant information, and share progress with colleagues. You will document your work so that another team member can understand the decisions you made. You will review results, notice errors, suggest improvements, and adjust your approach when new information becomes available.
+
+Useful skills for this role include sql, excel, statistics, tableau, reporting. Applicants should be able to describe how they have used relevant skills in a project, course, or previous role. The team values careful reasoning, clear writing, curiosity, and a willingness to learn unfamiliar tools.
+
+You will work with people from different backgrounds and areas of expertise. You should be comfortable asking questions, listening to feedback, and explaining technical ideas in plain language. The team aims to make decisions using relevant evidence and to treat colleagues and applicants respectfully.
+
+A suitable applicant may have learned these skills through formal education, independent study, work experience, or personal projects. We welcome different career paths. Applicants do not need to match every listed skill; they should explain their strongest relevant experience and where they would need further support or training.
+
+During the first months, the successful applicant will agree on achievable goals with their manager, complete an onboarding plan, and receive regular feedback. The role is fictional and the description is synthetic. It is included only to evaluate text representation and ranking methods in a classroom project."
+job_04,nlp,"python, nlp, text classification, word2vec, pytorch","We are seeking a nlp professional to join a collaborative team. This is a learning-project job description for a fictional organisation. The successful applicant will help deliver reliable work, communicate clearly, and solve practical problems that support the team's goals.
+
+In this role, you will plan tasks, examine relevant information, and share progress with colleagues. You will document your work so that another team member can understand the decisions you made. You will review results, notice errors, suggest improvements, and adjust your approach when new information becomes available.
+
+Useful skills for this role include python, nlp, text classification, word2vec, pytorch. Applicants should be able to describe how they have used relevant skills in a project, course, or previous role. The team values careful reasoning, clear writing, curiosity, and a willingness to learn unfamiliar tools.
+
+You will work with people from different backgrounds and areas of expertise. You should be comfortable asking questions, listening to feedback, and explaining technical ideas in plain language. The team aims to make decisions using relevant evidence and to treat colleagues and applicants respectfully.
+
+A suitable applicant may have learned these skills through formal education, independent study, work experience, or personal projects. We welcome different career paths. Applicants do not need to match every listed skill; they should explain their strongest relevant experience and where they would need further support or training.
+
+During the first months, the successful applicant will agree on achievable goals with their manager, complete an onboarding plan, and receive regular feedback. The role is fictional and the description is synthetic. It is included only to evaluate text representation and ranking methods in a classroom project."
+job_05,cloud,"aws, docker, kubernetes, linux, terraform","We are seeking a cloud professional to join a collaborative team. This is a learning-project job description for a fictional organisation. The successful applicant will help deliver reliable work, communicate clearly, and solve practical problems that support the team's goals.
+
+In this role, you will plan tasks, examine relevant information, and share progress with colleagues. You will document your work so that another team member can understand the decisions you made. You will review results, notice errors, suggest improvements, and adjust your approach when new information becomes available.
+
+Useful skills for this role include aws, docker, kubernetes, linux, terraform. Applicants should be able to describe how they have used relevant skills in a project, course, or previous role. The team values careful reasoning, clear writing, curiosity, and a willingness to learn unfamiliar tools.
+
+You will work with people from different backgrounds and areas of expertise. You should be comfortable asking questions, listening to feedback, and explaining technical ideas in plain language. The team aims to make decisions using relevant evidence and to treat colleagues and applicants respectfully.
+
+A suitable applicant may have learned these skills through formal education, independent study, work experience, or personal projects. We welcome different career paths. Applicants do not need to match every listed skill; they should explain their strongest relevant experience and where they would need further support or training.
+
+During the first months, the successful applicant will agree on achievable goals with their manager, complete an onboarding plan, and receive regular feedback. The role is fictional and the description is synthetic. It is included only to evaluate text representation and ranking methods in a classroom project."
+job_06,security,"linux, security, networking, incident response, risk analysis","We are seeking a security professional to join a collaborative team. This is a learning-project job description for a fictional organisation. The successful applicant will help deliver reliable work, communicate clearly, and solve practical problems that support the team's goals.
+
+In this role, you will plan tasks, examine relevant information, and share progress with colleagues. You will document your work so that another team member can understand the decisions you made. You will review results, notice errors, suggest improvements, and adjust your approach when new information becomes available.
+
+Useful skills for this role include linux, security, networking, incident response, risk analysis. Applicants should be able to describe how they have used relevant skills in a project, course, or previous role. The team values careful reasoning, clear writing, curiosity, and a willingness to learn unfamiliar tools.
+
+You will work with people from different backgrounds and areas of expertise. You should be comfortable asking questions, listening to feedback, and explaining technical ideas in plain language. The team aims to make decisions using relevant evidence and to treat colleagues and applicants respectfully.
+
+A suitable applicant may have learned these skills through formal education, independent study, work experience, or personal projects. We welcome different career paths. Applicants do not need to match every listed skill; they should explain their strongest relevant experience and where they would need further support or training.
+
+During the first months, the successful applicant will agree on achievable goals with their manager, complete an onboarding plan, and receive regular feedback. The role is fictional and the description is synthetic. It is included only to evaluate text representation and ranking methods in a classroom project."

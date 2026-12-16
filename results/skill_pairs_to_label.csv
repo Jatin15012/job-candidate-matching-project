@@ -1,0 +1,101 @@
+cv_skill,job_skill,gold_match
+incident response,pytorch,no
+docker,aws,no
+nlp,javascript,no
+networking,aws,no
+machine learning,git,no
+java,security,no
+incident response,incident response,yes
+testing,linux,no
+git,pytorch,no
+word2vec,incident response,no
+security,kubernetes,no
+docker,kubernetes,no
+docker,java,no
+git,tableau,no
+linux,text classification,no
+machine learning,python,no
+tableau,security,no
+docker,excel,no
+testing,word2vec,no
+linux,git,no
+word2vec,security,no
+security,incident response,no
+machine learning,aws,no
+sql,machine learning,no
+nlp,machine learning,no
+aws,javascript,no
+javascript,python,no
+word2vec,pytorch,no
+python,text classification,no
+word2vec,aws,no
+javascript,machine learning,no
+linux,tableau,no
+python,statistics,no
+word2vec,sql,no
+git,statistics,no
+reporting,pytorch,no
+git,word2vec,no
+pytorch,security,no
+pytorch,excel,no
+networking,tableau,no
+docker,statistics,no
+sql,tableau,no
+terraform,word2vec,no
+java,excel,no
+reporting,pandas,no
+git,java,no
+testing,reporting,no
+pandas,aws,no
+pytorch,tableau,no
+kubernetes,terraform,no
+excel,terraform,no
+docker,terraform,no
+machine learning,linux,no
+nlp,terraform,no
+git,javascript,no
+word2vec,machine learning,no
+incident response,git,no
+text classification,pytorch,no
+text classification,tableau,no
+sql,pytorch,no
+pytorch,text classification,no
+javascript,risk analysis,no
+reporting,incident response,no
+pytorch,python,no
+linux,pytorch,no
+networking,text classification,no
+excel,text classification,no
+kubernetes,aws,no
+terraform,terraform,yes
+word2vec,terraform,no
+javascript,security,no
+sql,text classification,no
+reporting,python,no
+nlp,docker,no
+linux,word2vec,no
+python,kubernetes,no
+excel,kubernetes,no
+machine learning,machine learning,yes
+word2vec,python,no
+pandas,text classification,no
+risk analysis,networking,no
+networking,word2vec,no
+excel,security,no
+linux,risk analysis,no
+pandas,testing,no
+linux,security,no
+tableau,nlp,no
+risk analysis,java,no
+sql,statistics,no
+java,terraform,no
+networking,terraform,no
+word2vec,statistics,no
+networking,excel,no
+networking,statistics,no
+security,python,no
+risk analysis,linux,no
+text classification,docker,no
+testing,aws,no
+java,risk analysis,no
+tableau,terraform,no

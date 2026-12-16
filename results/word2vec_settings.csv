@@ -1,0 +1,9 @@
+model,dimensions,window,mean_file
+cbow,50,2,cbow_d50_w2.npz
+cbow,50,5,cbow_d50_w5.npz
+cbow,100,2,cbow_d100_w2.npz
+cbow,100,5,cbow_d100_w5.npz
+skipgram,50,2,skipgram_d50_w2.npz
+skipgram,50,5,skipgram_d50_w5.npz
+skipgram,100,2,skipgram_d100_w2.npz
+skipgram,100,5,skipgram_d100_w5.npz

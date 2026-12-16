@@ -1,0 +1,62 @@
+{
+  "tfidf": {
+    "scratch_svm": {
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          30,
+          0
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "training_seconds": 0.0057
+    },
+    "neural_network": {
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          30,
+          0
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "training_seconds": 0.0254
+    }
+  },
+  "word2vec_mean": {
+    "scratch_svm": {
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          30,
+          0
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "training_seconds": 0.0075
+    },
+    "neural_network": {
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          30,
+          0
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "training_seconds": 0.0543
+    }
+  }
+}

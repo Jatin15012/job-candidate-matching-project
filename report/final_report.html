@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>final_report</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<h1 id="job-candidate-matching-with-nlp">Job Candidate Matching with NLP</h1>
+<h2 id="aim">Aim</h2>
+<p>This project compares CV text with job descriptions and ranks candidates using text similarity and skill matching. It also explores SVM and neural-network classifiers for candidate–job pairs, plus sentiment classification of candidate feedback.</p>
+<h2 id="data">Data</h2>
+<p>I generated 300 synthetic CVs across six job families and six corresponding job descriptions. Each expanded job description contains about 272–274 words. Feedback data contains 300 synthetic messages, balanced between positive and negative labels.</p>
+<p>CVs were split by candidate into 210 training, 45 validation, and 45 test examples. The candidate–job dataset contains 1,800 pairs. Its labels are proxy labels based on whether the candidate’s family matches the job family; they are not human judgments of actual suitability.</p>
+<h2 id="methods">Methods</h2>
+<p>Text was lowercased and tokenized with a regular expression. Skill aliases were normalized with rules such as <code>js</code> to <code>javascript</code> and <code>sklearn</code> to <code>scikit-learn</code>. The pipeline did not apply lemmatization.</p>
+<p>I compared a TF-IDF baseline with Word2Vec CBOW and Skip-gram models using 50- and 100-dimensional vectors and window sizes of 2 and 5. Candidate and job vectors were compared with cosine similarity. I also tested mean and TF-IDF-weighted mean pooling. The hybrid score was calculated as 0.6 × text similarity + 0.4 × skill score; these weights were fixed for the experiment.</p>
+<p>For candidate–job classification, I used three features: TF-IDF cosine similarity, CBOW cosine similarity, and skill score. I compared a from-scratch hinge-loss SVM with scikit-learn’s LinearSVC, and trained a neural network with one 16-unit hidden layer and ReLU activation. The SVM experiments varied learning rate, regularization strength, and L1/L2 penalty.</p>
+<p>For sentiment, I compared TF-IDF and Word2Vec mean-vector inputs with a from-scratch linear SVM and a neural network. Sentiment data was split with stratification to preserve the positive/negative balance.</p>
+<h2 id="results">Results</h2>
+<p>On the 270 candidate–job test pairs, the from-scratch SVM, LinearSVC, and neural network each achieved 1.00 accuracy and 1.00 macro-F1. Each confusion matrix contained 225 true negatives and 45 true positives, with no errors.</p>
+<p>The sentiment experiment also reported a macro-F1 of 1.00 on its synthetic test set. Skill-pair evaluation reported perfect scores on 100 pairs, but only three pairs were positive and the labels were based on exact skill-name matches.</p>
+<p>These scores reflect simple synthetic data and proxy labels. They should not be interpreted as evidence that the models can reliably judge real candidate suitability or sentiment.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Ranking method</th>
+<th style="text-align: right;">Mean P@10</th>
+<th style="text-align: right;">Mean Recall@10</th>
+<th style="text-align: right;">Mean AP</th>
+<th style="text-align: right;">Mean NDCG@10</th>
+<th style="text-align: right;">Mean MRR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TF-IDF only</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.200</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr class="even">
+<td>CBOW only</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">0.133</td>
+<td style="text-align: right;">0.780</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">0.675</td>
+</tr>
+<tr class="odd">
+<td>Skip-gram only</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.200</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr class="even">
+<td>CBOW plus skills</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.200</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr class="odd">
+<td>Skip-gram plus skills</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.200</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+<p>Recall@10 is 0.200 even when P@10 is 1.000 because each job has 50 proxy-relevant candidates and the ranking returns only 10.</p>
+<p>TF-IDF, Skip-gram, and both skill-fusion methods ranked the proxy-relevant candidates highly for all six jobs. CBOW alone missed the top 10 for two jobs; adding the skill score improved its results on this dataset. The perfect scores likely reflect the synthetic CVs and family-based labels, which make the matching task unusually clear. More varied, human-labeled data would be needed to compare these methods reliably.</p>
+<h3 id="word2vec-settings">Word2Vec settings</h3>
+<p>For CBOW with 50 dimensions and a window size of 2, TF-IDF-weighted mean pooling raised mean P@10 from 0.667 to 1.000. All eight Skip-gram settings achieved 1.000 mean P@10, AP, NDCG@10, and MRR, with Recall@10 of 0.200.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Model and pooling</th>
+<th style="text-align: right;">Dimensions</th>
+<th style="text-align: right;">Window</th>
+<th style="text-align: right;">Mean P@10</th>
+<th style="text-align: right;">Mean Recall@10</th>
+<th style="text-align: right;">Mean AP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CBOW, mean</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">0.133</td>
+<td style="text-align: right;">0.780</td>
+</tr>
+<tr class="even">
+<td>CBOW, TF-IDF-weighted mean</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.200</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr class="odd">
+<td>Skip-gram, mean</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.200</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+<p>The models were trained on a small synthetic corpus. These results compare settings on this dataset and do not establish that Skip-gram or weighted pooling will perform better on real CVs.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Penalty</th>
+<th style="text-align: right;">Learning rate</th>
+<th style="text-align: right;">Lambda</th>
+<th style="text-align: right;">Validation macro-F1</th>
+<th style="text-align: right;">Final training loss</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L2</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.032</td>
+</tr>
+<tr class="even">
+<td>L1</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.911</td>
+<td style="text-align: right;">0.230</td>
+</tr>
+<tr class="odd">
+<td>L2</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.911</td>
+<td style="text-align: right;">0.201</td>
+</tr>
+<tr class="even">
+<td>L2</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.455</td>
+<td style="text-align: right;">NaN</td>
+</tr>
+</tbody>
+</table>
+<p>The very high learning rate reduced validation performance for some settings. The strongest regularization setting shown here became unstable and produced NaN loss.</p>
+<p>The saved loss curves decreased during training. The from-scratch SVM loss fell quickly and then stabilized below 0.01; the neural-network training loss declined steadily across its 166 epochs.</p>
+<figure>
+<img src="../results/svm_loss_curve.png" alt="From-scratch SVM training loss" /><figcaption aria-hidden="true">From-scratch SVM training loss</figcaption>
+</figure>
+<p><em>Figure 1. From-scratch SVM training loss by epoch.</em></p>
+<figure>
+<img src="../results/neural_network_loss_curve.png" alt="Neural-network training loss" /><figcaption aria-hidden="true">Neural-network training loss</figcaption>
+</figure>
+<p><em>Figure 2. Neural-network training loss by epoch.</em></p>
+<h2 id="limitations">Limitations</h2>
+<p>The CVs, job descriptions, and feedback messages are synthetic. Candidate–job labels are based on job-family equality, so they do not represent expert judgments of suitability. The perfect classification scores therefore measure performance on this constructed task, not real hiring ability.</p>
+<p>The skill-pair sample has only three positive examples, and its labels use exact name matches. Its perfect scores are not strong evidence that the similarity measures handle varied skill names. Text preprocessing lowercases and tokenizes text but does not lemmatize it. Finally, one SVM experiment setting became numerically unstable; its NaN result was excluded from comparisons.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The experiments produced a working synthetic candidate-ranking pipeline and showed how TF-IDF, Word2Vec, skill scores, and classifiers can be compared. The results are useful as a coursework demonstration, but the synthetic data and proxy labels limit what can be concluded about real recruitment.</p>
+<h2 id="appendix-a-backpropagation-by-the-chain-rule">Appendix A: Backpropagation by the chain rule</h2>
+<p>For one batch of input feature vectors (X), the network computes:</p>
+<p>[ Z_1 = XW_1 + b_1,H = (Z_1) ]</p>
+<p>[ Z_2 = HW_2 + b_2,P = (Z_2) ]</p>
+<p>For one-hot labels (Y), cross-entropy loss is:</p>
+<p>[ L = -<em>{i=1}^{n}</em>{k=1}^{2}Y_{ik}(P_{ik}) ]</p>
+<p>The softmax and cross-entropy derivative is:</p>
+<p>[  =  ]</p>
+<p>Applying the chain rule backward gives:</p>
+<p>[ =H^,  =_i ]</p>
+<p>[ =W_2^,   = (Z_1&gt;0) ]</p>
+<p>[ =X^,  =_i ]</p>
+<p>Here, () is element-wise multiplication and ((Z_1&gt;0)) is the derivative of ReLU. These gradients are used to update the weights and biases during training.</p>
+</body>
+</html>

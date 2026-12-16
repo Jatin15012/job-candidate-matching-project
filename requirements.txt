@@ -1,0 +1,4 @@
+numpy
+pandas
+scikit-learn
+gensim==4.4.0
